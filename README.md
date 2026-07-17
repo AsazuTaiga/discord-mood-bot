@@ -24,6 +24,36 @@ python examples/generate_example_chart.py
 
 ## Setup
 
+### Docker Compose
+
+Docker is the simplest way to run the bot as a persistent service:
+
+```bash
+cp .env.example .env
+# Edit .env and set the Discord token and channel ID.
+docker compose up -d
+```
+
+Mood data is stored in the named `mood-bot-data` volume. Upgrade a registry image with `docker compose pull && docker compose up -d` after replacing the local `build` setting with an `image` such as `ghcr.io/OWNER/discord-mood-bot:latest`.
+
+### Published container
+
+After the first GitHub Release, the image is available from GitHub Container Registry:
+
+```bash
+docker run -d \
+  --name discord-mood-bot \
+  --restart unless-stopped \
+  --env-file .env \
+  -e MOOD_BOT_DATA_DIR=/data \
+  -v mood-bot-data:/data \
+  ghcr.io/OWNER/discord-mood-bot:latest
+```
+
+Replace `OWNER` with the GitHub account or organization that owns the repository.
+
+### Python
+
 ```bash
 python -m venv .venv
 source .venv/bin/activate
@@ -99,6 +129,12 @@ From the repository root:
 ```bash
 python -m unittest tests.test_mood_chart
 ```
+
+## Publishing a container release
+
+The included GitHub Actions workflow publishes multi-platform `linux/amd64` and `linux/arm64` images to GHCR. Create a GitHub Release with a semantic version tag such as `v0.1.0`. The workflow publishes version, major/minor, major, commit SHA, and `latest` tags and generates a build provenance attestation.
+
+After the first publication, make the package public in its GitHub package settings if it is not already public.
 
 ## License
 

@@ -1,0 +1,12 @@
+.git
+.github
+.env
+.venv
+__pycache__
+*.py[cod]
+docs
+examples
+tests
+mood_chart.png
+mood_log.json
+state.json
