@@ -234,6 +234,17 @@ class MoodChartTest(unittest.TestCase):
         with mock.patch.object(module.sys, 'stdout', types.SimpleNamespace(encoding='cp932')):
             self.assertIn('\\u', module.console_text('記錄'))
 
+    def test_sample_log_contains_30_valid_chronological_entries(self):
+        module = load_mood_bot_module()
+        path = Path(__file__).resolve().parents[1] / 'examples' / 'sample_mood_log.json'
+        entries = json.loads(path.read_text(encoding='utf-8'))
+        dates = [module.parse_entry_date(entry) for entry in entries]
+
+        self.assertEqual(len(entries), 30)
+        self.assertTrue(all(date is not None for date in dates))
+        self.assertEqual(dates, sorted(dates))
+        self.assertTrue(all(0 <= int(entry['mood_score']) <= 10 for entry in entries))
+
 
 if __name__ == "__main__":
     unittest.main()

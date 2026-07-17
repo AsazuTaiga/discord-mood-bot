@@ -4,6 +4,18 @@ Mood Bot is a small, self-hosted Discord bot for recording a daily mood score fr
 
 The default messages use neutral English. Thirteen locales are included, and every user-facing message can be overridden without editing Python code.
 
+## Example
+
+The chart below is generated from a [30-day sample mood log](examples/sample_mood_log.json) using the same chart code as the bot.
+
+![Example 30-day mood chart](docs/mood-chart-example.png)
+
+Regenerate it after installing the dependencies:
+
+```bash
+python examples/generate_example_chart.py
+```
+
 ## Requirements
 
 - Python 3.10 or later
