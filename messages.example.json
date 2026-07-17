@@ -1,0 +1,6 @@
+{
+  "prompt": "Rate today from 0 to 10.",
+  "recorded": "Saved.",
+  "updated": "Replaced today's score.",
+  "today_mood": "Score: {score}"
+}

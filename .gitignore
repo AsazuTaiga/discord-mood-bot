@@ -1,0 +1,6 @@
+.env
+__pycache__/
+*.py[cod]
+mood_chart.png
+mood_log.json
+state.json
