@@ -34,7 +34,7 @@ cp .env.example .env
 docker compose up -d
 ```
 
-Mood data is stored in the named `mood-bot-data` volume. Upgrade a registry image with `docker compose pull && docker compose up -d` after replacing the local `build` setting with an `image` such as `ghcr.io/OWNER/discord-mood-bot:latest`.
+Mood data is stored in the named `mood-bot-data` volume. Upgrade a registry image with `docker compose pull && docker compose up -d` after replacing the local `build` setting with `image: ghcr.io/asazutaiga/discord-mood-bot:latest`.
 
 ### Published container
 
@@ -47,10 +47,8 @@ docker run -d \
   --env-file .env \
   -e MOOD_BOT_DATA_DIR=/data \
   -v mood-bot-data:/data \
-  ghcr.io/OWNER/discord-mood-bot:latest
+  ghcr.io/asazutaiga/discord-mood-bot:latest
 ```
-
-Replace `OWNER` with the GitHub account or organization that owns the repository.
 
 ### Python
 
